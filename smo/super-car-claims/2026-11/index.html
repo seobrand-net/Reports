@@ -208,15 +208,15 @@ body:has(#t-tbl-m-camp-4-a:checked) .sv-t-tbl-m-camp-4-a{display:block}
 .panel:has(#f-value):has(#f-value option[value="under"]:checked) .cn-f-value-2{display:inline}
 body{timeline-scope:--s-notes,--s-meta,--s-m-audience,--s-m-months,--s-leads}
 #notes{view-timeline-name:--s-notes}
-#navlinks a[href="#notes"]{animation:navon linear none;animation-timeline:--s-notes;animation-range:cover 60vh cover calc(100% - 30vh)}
+#navlinks a[href="#notes"]{animation:navon linear none;animation-timeline:--s-notes;animation-range:cover calc(100vh - 120px) cover calc(100% - 120px + 112px)}
 #meta{view-timeline-name:--s-meta}
-#navlinks a[href="#meta"]{animation:navon linear none;animation-timeline:--s-meta;animation-range:cover 60vh cover calc(100% - 30vh)}
+#navlinks a[href="#meta"]{animation:navon linear none;animation-timeline:--s-meta;animation-range:cover calc(100vh - 120px) cover calc(100% - 120px + 56px)}
 #m-audience{view-timeline-name:--s-m-audience}
-#navlinks a[href="#m-audience"]{animation:navon linear none;animation-timeline:--s-m-audience;animation-range:cover 60vh cover calc(100% - 30vh)}
+#navlinks a[href="#m-audience"]{animation:navon linear none;animation-timeline:--s-m-audience;animation-range:cover calc(100vh - 120px) cover calc(100% - 120px + 56px)}
 #m-months{view-timeline-name:--s-m-months}
-#navlinks a[href="#m-months"]{animation:navon linear none;animation-timeline:--s-m-months;animation-range:cover 60vh cover calc(100% - 30vh)}
+#navlinks a[href="#m-months"]{animation:navon linear none;animation-timeline:--s-m-months;animation-range:cover calc(100vh - 120px) cover calc(100% - 120px + 112px)}
 #leads{view-timeline-name:--s-leads}
-#navlinks a[href="#leads"]{animation:navon linear none;animation-timeline:--s-leads;animation-range:cover 60vh cover calc(100% - 30vh)}</style>
+#navlinks a[href="#leads"]{animation:navon linear none;animation-timeline:--s-leads;animation-range:cover calc(100vh - 120px) cover calc(100% - 120px)}</style>
 <style>
 /* Layout: navy cover band (SEO Brand audit style) → sticky section nav → numbered report pages on a cool-grey ground, white panels. */
 :root{
@@ -286,12 +286,26 @@ button{font:inherit;color:inherit}
 
 /* Source strip + nav */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);border-bottom:1px solid rgba(151,163,186,.22)}
-.nav .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
-.nav .logo{font-size:16px;margin-right:14px;flex:none;text-decoration:none}
-.nav a{white-space:nowrap;text-decoration:none;color:var(--on-navy-muted);font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px}
-.nav a:hover{color:#fff;background:rgba(151,163,186,.14)}
-.nav a.on{color:#fff;background:rgba(111,151,239,.32)}
-.nav a.logo,.nav a.logo:hover{color:#fff;background:none;padding:0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px;position:relative}
+.nav .logo{font-size:16px;flex:none;text-decoration:none;color:#fff}
+/* hamburger without JS: the menu is open while #nav-open is the URL target; any section link (or the X, or a tap outside) changes the target and closes it. Targets are position:fixed, so opening/closing never scrolls the page */
+.nav-t{position:fixed;top:0;left:0;width:0;height:0;overflow:hidden}
+.nav .burger{display:flex;flex-direction:column;justify-content:center;gap:4px;width:38px;height:34px;padding:0 9px;border-radius:8px;flex:none;text-decoration:none}
+.nav .burger span{display:block;height:2px;background:#fff;border-radius:2px}
+.nav .burger:hover{background:rgba(151,163,186,.14)}
+.nav .burger:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.nav .burger.x{display:none;background:rgba(151,163,186,.14)}
+.nav .burger.x span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav .burger.x span:nth-child(2){opacity:0}
+.nav .burger.x span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+body:has(#nav-open:target) .nav .burger.o{display:none}
+body:has(#nav-open:target) .nav .burger.x{display:flex}
+.nav .menu{display:none;flex-direction:column;gap:2px;position:absolute;top:100%;right:max(16px,env(safe-area-inset-right,0px));width:min(300px,calc(100vw - 32px));max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;padding:6px;background:var(--navy);border:1px solid rgba(151,163,186,.22);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 14px 32px rgba(0,0,0,.35)}
+body:has(#nav-open:target) .nav .menu{display:flex}
+.nav .menu a{display:block;white-space:nowrap;text-decoration:none;color:var(--on-navy-muted);font-size:14px;font-weight:500;padding:9px 12px;border-radius:8px}
+.nav .menu a:hover{color:#fff;background:rgba(111,151,239,.32)}
+.nav-bd{display:none;position:fixed;inset:0;z-index:19}
+body:has(#nav-open:target) .nav-bd{display:block}
 .src-line{font-size:12px;color:var(--muted);margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px}
 .src-line b{color:var(--fg-2);font-weight:600}
 .kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -408,10 +422,16 @@ td.em{color:var(--muted)}
 @media (max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head><body><div class="radios"><input class="vh" type="radio" name="m-daily-seg" id="r-m-daily-seg-0"><input class="vh" type="radio" name="m-daily-seg" id="r-m-daily-seg-1"><input class="vh" type="radio" name="m-daily-seg" id="r-m-daily-seg-2" checked><input class="vh" type="radio" name="m-daily-seg" id="r-m-daily-seg-3"><input class="vh" type="radio" name="m-age-seg" id="r-m-age-seg-0" checked><input class="vh" type="radio" name="m-age-seg" id="r-m-age-seg-1"><input class="vh" type="radio" name="m-dow-seg" id="r-m-dow-seg-0" checked><input class="vh" type="radio" name="m-dow-seg" id="r-m-dow-seg-1"><input class="vh" type="radio" name="m-gen-seg" id="r-m-gen-seg-0" checked><input class="vh" type="radio" name="m-gen-seg" id="r-m-gen-seg-1"><input class="vh" type="radio" name="m-plat-seg" id="r-m-plat-seg-0" checked><input class="vh" type="radio" name="m-plat-seg" id="r-m-plat-seg-1"><input class="vh" type="radio" name="m-dev-seg" id="r-m-dev-seg-0" checked><input class="vh" type="radio" name="m-dev-seg" id="r-m-dev-seg-1"><input class="vh" type="radio" name="m-mo-seg" id="r-m-mo-seg-0"><input class="vh" type="radio" name="m-mo-seg" id="r-m-mo-seg-1"><input class="vh" type="radio" name="m-mo-seg" id="r-m-mo-seg-2" checked><input class="vh" type="radio" name="m-mo-seg" id="r-m-mo-seg-3"><input class="vh" type="radio" name="lr-daily-seg" id="r-lr-daily-seg-0" checked><input class="vh" type="radio" name="lr-daily-seg" id="r-lr-daily-seg-1"><input class="vh" type="radio" name="lr-daily-seg" id="r-lr-daily-seg-2"><input class="vh" type="radio" name="t-tbl-m-camp" id="t-tbl-m-camp-3-d" checked><input class="vh" type="radio" name="t-tbl-m-camp" id="t-tbl-m-camp-0-a"><input class="vh" type="radio" name="t-tbl-m-camp" id="t-tbl-m-camp-0-d"><input class="vh" type="radio" name="t-tbl-m-camp" id="t-tbl-m-camp-1-d"><input class="vh" type="radio" name="t-tbl-m-camp" id="t-tbl-m-camp-1-a"><input class="vh" type="radio" name="t-tbl-m-camp" id="t-tbl-m-camp-2-d"><input class="vh" type="radio" name="t-tbl-m-camp" id="t-tbl-m-camp-2-a"><input class="vh" type="radio" name="t-tbl-m-camp" id="t-tbl-m-camp-3-a"><input class="vh" type="radio" name="t-tbl-m-camp" id="t-tbl-m-camp-4-d"><input class="vh" type="radio" name="t-tbl-m-camp" id="t-tbl-m-camp-4-a"></div>
-<nav class="nav" aria-label="Report sections"><div class="wrap" id="navlinks">
+<span id="nav-open" class="nav-t"></span><span id="nav-closed" class="nav-t"></span>
+<nav class="nav" aria-label="Report sections"><div class="wrap">
   <a href="#top" class="logo" aria-label="SEO Brand, back to top"><b>seo</b>brand</a>
-  <a href="#notes">Notes</a><a href="#meta">Overview</a><a href="#m-audience">Audience</a><a href="#m-months">Month Comparison</a><a href="#leads" class="">Lead Report</a>
+  <a href="#nav-open" class="burger o" aria-label="Open the sections menu" aria-controls="navlinks"><span></span><span></span><span></span></a>
+  <a href="#nav-closed" class="burger x" aria-label="Close the sections menu"><span></span><span></span><span></span></a>
+  <div class="menu" id="navlinks">
+  <a href="#notes">Notes</a><a href="#meta">Meta Ads Overview</a><a href="#m-audience">Meta Ads Audience</a><a href="#m-months">Meta Ads Month Comparison</a><a href="#leads">Lead Report</a>
+  </div>
 </div></nav>
+<a class="nav-bd" href="#nav-closed" tabindex="-1" aria-hidden="true"></a>
 <header class="cover" id="top">
   <div class="wrap">
     <div>
