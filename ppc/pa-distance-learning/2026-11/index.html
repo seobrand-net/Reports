@@ -202,7 +202,8 @@ td.em{color:var(--muted)}
 .ms-empty b{color:var(--fg-2);font-weight:600}
 </style>
 <style>/* ---- static (no-JS) controls and charts ---- */
-.radios{position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+/* display:none: labels still switch the radios, but nothing takes focus, so mobile browsers (iOS Safari) never scroll the page to them */
+.radios{display:none}
 .vh{position:absolute;opacity:0;pointer-events:none}
 .sv{display:none}
 .seg label.segb{background:transparent;border:0;padding:5px 11px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;user-select:none}
