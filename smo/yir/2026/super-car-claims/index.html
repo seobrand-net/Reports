@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
 .cover::before,.cover::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(151,163,186,.16);pointer-events:none}
 .cover::before{width:620px;height:620px;left:-120px;top:-330px}
 .cover::after{width:420px;height:420px;left:40px;top:-230px}
-.cover .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:40px;padding-block:36px 40px;position:relative;z-index:1}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:28px 40px;padding-block:36px 40px;position:relative;z-index:1}
 .logo{font-weight:800;font-size:22px;letter-spacing:-.02em;color:#fff}
 .logo b{color:var(--brand);font-weight:800}
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
@@ -59,7 +59,8 @@ button{font:inherit;color:inherit}
 .kpi-quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .kq:first-child{grid-column:1/-1}
 .cover-side{display:grid;gap:14px;align-content:start;min-width:0}
-.terms dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:12px 0 0}
+.cover .terms{grid-column:1/-1}
+.terms dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 32px;margin:14px 0 0}
 .terms dt{font-size:12.5px;font-weight:600;color:var(--fg)}
 .terms dd{margin:1px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
 .kq{border:1px solid var(--line);border-radius:3px;padding:12px 14px;display:grid;gap:2px}
@@ -188,6 +189,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .cover .wrap{grid-template-columns:minmax(0,1fr);gap:0}
   .cover-intro{display:contents}
   .cover-side{order:1;margin-top:24px}
+  .cover .terms{order:1;margin-top:14px}
+  .terms dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
   .cover-intro hr{order:2;margin:24px 0 18px}
   .cover-intro .meta-list{order:2}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -409,20 +412,20 @@ body:has(#nav-open:target) .nav-backdrop{display:block}
         <p id="cv-text">In 2026, of the 380 website leads that came from Meta ads, 204 (53.7%) said their vehicle is worth more than $50,000.</p>
         <p class="cv-foot">A qualified lead is a Free Case Evaluation request where the owner put the vehicle's value above $50,000.</p>
       </div>
-      <div class="summary-card terms">
-        <div class="eyebrow">Key terms</div>
-        <dl>
-          <div><dt>Website lead</dt><dd>A Free Case Evaluation request that came from a Meta ad.</dd></div>
-          <div><dt>Broad targeting</dt><dd>Ads shown to a wide audience, including some interest-based groups.</dd></div>
-          <div><dt>Retargeting</dt><dd>Ads for people who already visited the website or social pages.</dd></div>
-          <div><dt>Lookalike</dt><dd>People similar to past qualified leads.</dd></div>
-          <div><dt>Advantage+</dt><dd>Meta’s automatic search for the people most likely to respond.</dd></div>
-          <div><dt>10% income signal</dt><dd>A hint for Meta to favor the top 10% of households by income.</dd></div>
-          <div><dt>Conversions API</dt><dd>A direct link that sends website leads to Meta, so fewer are missed.</dd></div>
-          <div><dt>CTR</dt><dd>Share of ad views that led to a click to the website.</dd></div>
-          <div><dt>CPM</dt><dd>Cost of showing ads 1,000 times.</dd></div>
-        </dl>
-      </div>
+    </div>
+    <div class="summary-card terms">
+      <div class="eyebrow">Key terms</div>
+      <dl>
+        <div><dt>Website lead</dt><dd>A Free Case Evaluation request that came from a Meta ad.</dd></div>
+        <div><dt>Broad targeting</dt><dd>Ads shown to a wide audience, including some interest-based groups.</dd></div>
+        <div><dt>Retargeting</dt><dd>Ads for people who already visited the website or social pages.</dd></div>
+        <div><dt>Lookalike</dt><dd>People similar to past qualified leads.</dd></div>
+        <div><dt>Advantage+</dt><dd>Meta’s automatic search for the people most likely to respond.</dd></div>
+        <div><dt>10% income signal</dt><dd>A hint for Meta to favor the top 10% of households by income.</dd></div>
+        <div><dt>Conversions API</dt><dd>A direct link that sends website leads to Meta, so fewer are missed.</dd></div>
+        <div><dt>CTR</dt><dd>Share of ad views that led to a click to the website.</dd></div>
+        <div><dt>CPM</dt><dd>Cost of showing ads 1,000 times.</dd></div>
+      </dl>
     </div>
   </div>
 </header>
